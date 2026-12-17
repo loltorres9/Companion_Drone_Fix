@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 3.2.1
+Date: 2026-12-17
+  Bugfixes:
+    - Fixed crash 'LuaEntity::active is read only' on Factorio 2.1 (speed sticker now uses disabled_by_script).
+    - Fixed LuaEntity::minable writes, which are read only on Factorio 2.1 (now uses minable_flag).
+
+---------------------------------------------------------------------------------------------------
 Version: 3.2.0
 Date: 2026-12-17
   Changes:
