@@ -174,11 +174,20 @@ local get_repair_tools = function()
     return repair_tools
 end
 
+local has_fuel_category = function(item, category)
+    local categories = item.fuel_categories
+    if not categories then return false end
+    for _, c in pairs(categories) do
+        if c == category then return true end
+    end
+    return false
+end
+
 local fuel_items
 local get_fuel_items = function(player)
     local fuel_items = {}
     for k, item in pairs(prototypes.item) do
-        if item.fuel_value > 0 and item.fuel_category == "chemical" then
+        if item.fuel_value > 0 and has_fuel_category(item, "chemical") then
             table.insert(fuel_items, {name = item.name, count = 1, fuel_top_speed_multiplier = item.fuel_top_speed_multiplier})
         end
     end
